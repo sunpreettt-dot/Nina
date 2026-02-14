@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Nina ❤️</title>
+
+<style>
+body {
+  margin:0;
+  padding:0;
+  background:black;
+  overflow:hidden;
+  font-family: 'Georgia', serif;
+  text-align:center;
+  color:white;
+}
+
+h1 {
+  font-size:50px;
+  color:darkred;
+  margin-top:100px;
+  text-shadow:0 0 20px red;
+}
+
+#message {
+  width:80%;
+  margin:auto;
+  font-size:22px;
+  margin-top:40px;
+}
+
+button {
+  padding:15px 30px;
+  font-size:18px;
+  background:darkred;
+  color:white;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin-top:30px;
+  box-shadow:0 0 20px red;
+}
+
+button:hover {
+  background:red;
+}
+
+/* Floating hearts */
+.heart {
+  position:absolute;
+  color:red;
+  font-size:20px;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh) rotate(0deg);}
+  100% {transform: translateY(-10vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Nina's Delmishu ❤️</h1>
+
+<div id="message"></div>
+
+<button onclick="start()">Open Kammo Ji 🎵</button>
+
+<script>
+let text = "You are the calm in my chaos, the smile in my worst days, and the only name my heart repeats without trying. Nina... you are something different. Something rare. ❤️";
+let i = 0;
+
+function type(){
+  if(i < text.length){
+    document.getElementById("message").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type,40);
+  }
+}
+
+function start(){
+  window.open("https://www.youtube.com/watch?v=NjT2Xu8WjfU","_blank");
+  type();
+}
+
+/* Create floating hearts */
+for(let i=0;i<30;i++){
+  let heart = document.createElement("div");
+  heart.className="heart";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(5+Math.random()*5)+"s";
+  heart.innerHTML="❤️";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
